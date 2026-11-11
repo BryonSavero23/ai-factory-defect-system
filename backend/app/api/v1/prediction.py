@@ -1,5 +1,8 @@
 import os
 import shutil
+from pathlib import Path
+from uuid import uuid4
+
 from fastapi import APIRouter, UploadFile, File, Form, Depends
 from sqlmodel import Session
 
@@ -26,12 +29,16 @@ async def predict_image(
 ):
     os.makedirs(UPLOAD_DIR, exist_ok=True)
 
-    file_path = os.path.join(UPLOAD_DIR, file.filename)
+    # Never trust the client filename: it can contain "../" and collide with
+    # earlier uploads. Store under a unique server-generated name instead.
+    original_name = Path(file.filename or "upload").name
+    suffix = Path(original_name).suffix.lower()
+    file_path = os.path.join(UPLOAD_DIR, f"{uuid4().hex}{suffix}")
 
     with open(file_path, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
 
-    prediction = predict_defect(file.filename)
+    prediction = predict_defect(original_name)
     qdn_result = evaluate_qdn_requirement(prediction)
 
     inspection = Inspection(
