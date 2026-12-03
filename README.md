@@ -1,4 +1,12 @@
-# AI Factory Defect Detection & QDN Automation System
+<h1 align="center">🏭 AI Factory Defect Detection & QDN Automation</h1>
+
+<p align="center">
+  <a href="https://frontend-seven-alpha-89.vercel.app"><img src="https://img.shields.io/badge/live-demo%20(simulated%20data)-0ea5e9?logo=vercel&logoColor=white" alt="Live demo with simulated data"></a>
+  <img src="https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/SQLModel-SQLite-003B57?logo=sqlite&logoColor=white" alt="SQLModel and SQLite">
+  <img src="https://img.shields.io/badge/React-TypeScript-61DAFB?logo=react&logoColor=black" alt="React and TypeScript">
+  <img src="https://img.shields.io/badge/status-prototype%20%C2%B7%20CV%20model%20planned-f59e0b" alt="Prototype, CV model planned">
+</p>
 
 An AI-powered manufacturing quality inspection system built to detect production defects, automate QDN lot containment, and provide real-time engineering visibility through dashboard APIs.
 
